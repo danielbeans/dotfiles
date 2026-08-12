@@ -1,0 +1,20 @@
+# System
+nemo
+1password
+tailscale
+pipewire
+wireplumber
+easyeffects
+helvum
+
+# Browser
+vivaldi
+
+# Media
+obsidian
+discord
+spotify
+
+# Developing
+wezterm
+vscode
