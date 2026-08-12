@@ -1,1 +1,8 @@
-
+# System
+nemo
+1password
+tailscale
+pipewire
+wireplumber
+easyeffects
+helvum
