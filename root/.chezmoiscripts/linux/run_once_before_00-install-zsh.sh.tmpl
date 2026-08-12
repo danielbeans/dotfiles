@@ -28,7 +28,7 @@ if ! command -v zsh >/dev/null 2>&1; then
     run_sudo_cmd apt-get update && sudo apt-get install -y zsh git
     {{ else if eq .osId "linux-alpine" -}}
     run_sudo_cmd apk add zsh git
-    {{ else if eq .osid "linux-arch" "linux-cachyos" -}}
+    {{ else if eq .osId "linux-arch" "linux-cachyos" -}}
     run_sudo_cmd pacman -S --needed --noconfirm zsh git
     {{ end }}
 fi
