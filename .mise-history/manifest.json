@@ -64,6 +64,7 @@
   ],
   "recipients": [],
   "permissions": {
+    "home/.agents/skills/find-skills": 509,
     "home/.config": 509,
     "home/.config/easyeffects": 509,
     "home/.config/easyeffects/input": 509,
