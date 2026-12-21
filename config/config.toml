@@ -78,4 +78,9 @@ login_shell = "zsh"
 "brew-cask:visual-studio-code" = { os = "macos" }
 
 [tools]
+bun = "latest"
+claude = "latest"
 gh = "latest"
+"github:can1357/oh-my-pi" = "latest"
+node = "lts"
+python = "3.14"
