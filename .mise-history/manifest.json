@@ -8,6 +8,12 @@
       "variants": []
     },
     {
+      "path": "home/.agents",
+      "autosave": true,
+      "encrypt": false,
+      "variants": []
+    },
+    {
       "path": "home/.config/easyeffects/input/yeti-nano.json",
       "autosave": true,
       "encrypt": false,
@@ -20,6 +26,18 @@
           "default": false
         }
       ]
+    },
+    {
+      "path": "home/.omp/agent/RULES.md",
+      "autosave": true,
+      "encrypt": false,
+      "variants": []
+    },
+    {
+      "path": "home/.omp/agent/extensions",
+      "autosave": true,
+      "encrypt": false,
+      "variants": []
     },
     {
       "path": "home/.p10k.zsh",
@@ -45,6 +63,8 @@
   "permissions": {
     "home/.config": 509,
     "home/.config/easyeffects": 509,
-    "home/.config/easyeffects/input": 509
+    "home/.config/easyeffects/input": 509,
+    "home/.omp": 488,
+    "home/.omp/agent": 448
   }
 }
