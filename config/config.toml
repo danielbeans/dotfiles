@@ -33,6 +33,26 @@ builtin = "history-watch"
 # [bootstrap.ssh.config.example]
 # hostname = "203.0.113.10"
 # user = "daniel"
+[bootstrap.ssh.config.proxmox]
+hostname = "proxmox.owl-mintaka.ts.net"
+user = "root"
+
+[bootstrap.ssh.config.truenas]
+hostname = "truenas.owl-mintaka.ts.net"
+user = "admin"
+
+[bootstrap.ssh.config.stacks]
+hostname = "stacks.owl-mintaka.ts.net"
+user = "daniel"
+
+[bootstrap.ssh.config.dev]
+hostname = "dev.owl-mintaka.ts.net"
+user = "daniel"
+
+[bootstrap.ssh.config.danielbeans-bot]
+hostname = "github.com"
+user = "git"
+identity_file = "~/.ssh/id_ed25519_bot"
 
 # ----- shell -------------------------------------------------------------------------------------
 [bootstrap.user]
