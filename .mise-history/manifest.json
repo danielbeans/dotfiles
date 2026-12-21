@@ -28,6 +28,12 @@
       ]
     },
     {
+      "path": "home/.config/git/agent.gitconfig",
+      "autosave": true,
+      "encrypt": false,
+      "variants": []
+    },
+    {
       "path": "home/.omp/agent/RULES.md",
       "autosave": true,
       "encrypt": false,
@@ -68,6 +74,8 @@
     "home/.config": 509,
     "home/.config/easyeffects": 509,
     "home/.config/easyeffects/input": 509,
+    "home/.config/git": 509,
+    "home/.config/git/agent.gitconfig": 436,
     "home/.omp": 488,
     "home/.omp/agent": 448
   }

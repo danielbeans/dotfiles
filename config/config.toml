@@ -6,6 +6,7 @@
 [dotfiles]
 "~/.agents" = { mode = "track" }
 "~/.config/easyeffects/input/yeti-nano.json" = { mode = "track", variants = [{ os = "linux" }] }
+"~/.config/git/agent.gitconfig" = { mode = "track" }
 "~/.config/mise" = { mode = "track" }
 "~/.omp/agent/RULES.md" = { mode = "track" }
 "~/.omp/agent/extensions" = { mode = "track" }
@@ -53,6 +54,7 @@ user = "daniel"
 hostname = "github.com"
 user = "git"
 identity_file = "~/.ssh/id_ed25519_bot"
+identities_only = true
 
 # ----- shell -------------------------------------------------------------------------------------
 [bootstrap.user]

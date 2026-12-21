@@ -1,0 +1,9 @@
+# Git identity for agents started by Paseo (GIT_CONFIG_GLOBAL in ~/.paseo/config.json).
+# Your own shells and editors keep using ~/.gitconfig.
+[include]
+	path = ~/.gitconfig
+[user]
+	name = danielbeans-bot
+	email = 371940576+danielbeans-bot@users.noreply.github.com
+[core]
+	sshCommand = ssh -i ~/.ssh/id_ed25519_bot -o IdentitiesOnly=yes -o IdentityAgent=none
