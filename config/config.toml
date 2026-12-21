@@ -4,11 +4,14 @@
 # ----- dotfiles ----------------------------------------------------------------------------------
 # Tracked in place; the history watcher saves edits and syncs them through the origin repository.
 [dotfiles]
+"~/.agents" = { mode = "track" }
+"~/.config/easyeffects/input/yeti-nano.json" = { mode = "track", variants = [{ os = "linux" }] }
 "~/.config/mise" = { mode = "track" }
-"~/.zshrc" = { mode = "track" }
+"~/.omp/agent/RULES.md" = { mode = "track" }
+"~/.omp/agent/extensions" = { mode = "track" }
 "~/.p10k.zsh" = { mode = "track" }
 "~/.wezterm.lua" = { mode = "track" }
-"~/.config/easyeffects/input/yeti-nano.json" = { mode = "track", variants = [{ os = "linux" }] }
+"~/.zshrc" = { mode = "track" }
 
 [history]
 git_name = "{hostname}"
@@ -73,3 +76,11 @@ login_shell = "zsh"
 "brew-cask:wezterm" = { os = "macos" }
 "aur:visual-studio-code-bin" = { os = "linux" }
 "brew-cask:visual-studio-code" = { os = "macos" }
+
+[tools]
+bun = "latest"
+claude = "latest"
+gh = "latest"
+"github:can1357/oh-my-pi" = "latest"
+node = "lts"
+python = "3.14"
