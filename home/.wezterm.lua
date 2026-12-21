@@ -5,6 +5,7 @@ local act = wezterm.action
 local config = wezterm.config_builder()
 local keys = {}
 local mouse_bindings = {}
+local launch_menu = {}
 
 config.audible_bell = "Disabled"
 config.color_scheme = "neobones_dark"
@@ -48,5 +49,21 @@ keys = {
 	{ key = "L",     mods = "LEADER|SHIFT", action = act.AdjustPaneSize { "Right", 5 } },
 }
 config.keys = keys
+
+-- Set WSL default
+if wezterm.target_triple:find("windows") then
+	config.default_prog = { "wsl.exe", "~", "-d", "Ubuntu" }
+
+	config.launch_menu = {
+		{
+			label = "PowerShell",
+			args = { "powershell.exe" },
+		},
+		{
+			label = "Ubuntu (WSL)",
+			args = { "wsl.exe", "~", "-d", "Ubuntu" },
+		},
+	}
+end
 
 return config
