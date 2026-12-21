@@ -43,6 +43,8 @@
   "exclude": [],
   "recipients": [],
   "permissions": {
-    "config/config.toml": 436
+    "home/.config": 509,
+    "home/.config/easyeffects": 509,
+    "home/.config/easyeffects/input": 509
   }
 }
