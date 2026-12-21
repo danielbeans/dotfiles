@@ -44,6 +44,11 @@ user = "daniel"
 hostname = "dev.owl-mintaka.ts.net"
 user = "daniel"
 
+[bootstrap.ssh.config.danielbeans-bot]
+hostname = "github.com"
+user = "git"
+identity_file = "~/.ssh/id_ed25519_bot"
+
 # ----- shell -------------------------------------------------------------------------------------
 [bootstrap.user]
 login_shell = "zsh"
