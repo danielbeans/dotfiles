@@ -58,7 +58,10 @@
       "variants": []
     }
   ],
-  "exclude": [],
+  "exclude": [
+    "**/*.swp",
+    "**/*.swo"
+  ],
   "recipients": [],
   "permissions": {
     "home/.config": 509,
