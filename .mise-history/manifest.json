@@ -42,5 +42,7 @@
   ],
   "exclude": [],
   "recipients": [],
-  "permissions": {}
+  "permissions": {
+    "config/config.toml": 436
+  }
 }
