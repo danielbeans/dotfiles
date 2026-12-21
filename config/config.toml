@@ -16,6 +16,11 @@
 [history]
 git_name = "{hostname}"
 git_email = "mise@{hostname}"
+exclude = ["**/*.swp", "**/*.swo"]
+
+# Save an edit only after the file has been quiet this long (default 2s), so one editing session is one checkpoint.
+[settings.history.watch]
+debounce = "10m"
 
 [bootstrap.services.mise-history]
 builtin = "history-watch"
