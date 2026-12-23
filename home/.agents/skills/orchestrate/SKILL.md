@@ -14,7 +14,6 @@ Scope: the issue numbers in the user's arguments, else every open `agent:ready` 
 
 - `git fetch`, then fast-forward the default branch.
 - For each `agent:working` issue: if its PR merged (`gh pr view <M> --json state`), GitHub closed the issue. Archive its Paseo workspace with `archive_workspace`. Never archive before confirming the merge.
-- `gh label create agent:changes --force --color D93F0B --description "Human sent the PR back; orchestrator runs a revision"`.
 
 ## 1. Pick runnable issues
 
@@ -27,11 +26,17 @@ An issue runs only when all hold:
 
 ## 1b. Pick PRs the human sent back
 
-An open PR on an `issue/<N>-<slug>` branch needs a revision when either holds:
-- it is labelled `agent:changes` (`gh pr list --state open --label agent:changes --json number,headRefName`);
-- the human's latest review on it is `CHANGES_REQUESTED` on the current head: `gh api repos/<owner/repo>/pulls/<M>/reviews --jq '[.[] | select(.user.login == "<human>")] | last | [.state, .commit_id]'` against `gh pr view <M> --json headRefOid`.
+An open PR on an `issue/<N>-<slug>` branch needs a revision when the human's latest verdict review (comment-only reviews skipped) is `CHANGES_REQUESTED` and their review is not currently requested. Submitting Request changes clears GitHub's request for them; step 4.7 re-requests it only after a passing agent review, so a revision whose gate failed is picked up again on the next run.
 
-A revision skips the section 1 rules; it never opens a second PR.
+```
+gh pr list --state open --json number,headRefName,reviews,reviewRequests --jq '.[]
+  | select(.headRefName | startswith("issue/"))
+  | select(([.reviews[] | select(.author.login == "<human>" and .state != "COMMENTED")] | last | .state) == "CHANGES_REQUESTED"
+      and ([.reviewRequests[].login] | index("<human>") | not))
+  | "\(.number) \(.headRefName)"'
+```
+
+Skip one whose issue is `agent:blocked`. A revision skips the section 1 rules; it never opens a second PR.
 
 ## 2. Profiles
 
@@ -71,7 +76,7 @@ Owners run in parallel off the default branch, never stacked. Then `wait` on not
    ```
 5. Read the verdict comment (`gh pr view <M> --comments`). `FAIL`: forward its blocking list to the worker for one round, rerun step 1, then re-review. Still `FAIL`: blocked.
 6. Blocked: `gh issue edit <N> --remove-label agent:working --add-label agent:blocked` and `gh issue comment <N>` with the reason and the failing output.
-7. `PASS` or `PASS+NOTES`: hand it to the human. `gh pr edit <M> --remove-label agent:changes` (revisions only), then `gh pr edit <M> --add-reviewer <human>`. That request, or re-request, puts the PR in the human's GitHub review inbox. Never request the human's review before the verdict.
+7. `PASS` or `PASS+NOTES`: hand it to the human with `gh pr edit <M> --add-reviewer <human>`. That request, or re-request, puts the PR in the human's GitHub review inbox. Never request the human's review before the verdict.
 
 Worker gone? Start a fresh `implement` agent in the same workspace with the kickoff, plus the branch name and the failure to fix.
 
@@ -81,4 +86,4 @@ Pitfalls: two agents in one worktree; accepting every review note as blocking; r
 
 Never cut items to stay short. One row per issue: issue, PR link, new or revision, the user-visible change in one line, `./check.sh full` result, verdict (`PASS`, `PASS+NOTES`, `FAIL`), review requested (yes/no), risk. Then each blocked issue with its reason. Then a deduplicated list of **Noticed, not done** candidates from the PR bodies, and offer to file them via `skill://plan-issues`.
 
-The human reviews in GitHub and merges, or sends the PR back with inline comments plus either `Request changes` or the `agent:changes` label. The next run picks up those revisions and archives merged workspaces.
+The human reviews in GitHub and merges, or sends the PR back by submitting a review with `Request changes`, with inline comments as needed. The next run picks up those revisions and archives merged workspaces.

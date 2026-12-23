@@ -44,7 +44,6 @@ gh label create agent:proposed --force --color FBCA04 --description "Planner-cre
 gh label create agent:ready    --force --color 0E8A16 --description "Human approved; orchestrator may start it"
 gh label create agent:working  --force --color 1D76DB --description "Orchestrator started a worker"
 gh label create agent:blocked  --force --color B60205 --description "Gave up; reason is in a comment"
-gh label create agent:changes  --force --color D93F0B --description "Human sent the PR back; orchestrator runs a revision"
 ```
 
 Create issues in dependency order so `Depends on` cites real numbers:
