@@ -9,8 +9,9 @@
 1. `/skill:plan-issues <goal>` files GitHub issues labelled `agent:proposed`.
 2. You edit each issue, answer its open questions, and relabel it `agent:ready`.
 3. `/skill:orchestrate` (in Paseo) starts one worker per issue in its own worktree; each opens a PR.
-4. An independent reviewer posts `Agent review: PASS | PASS+NOTES | FAIL` on the PR.
-5. You merge.
+4. An independent reviewer posts `Agent review: PASS | PASS+NOTES | FAIL` on the PR. On a pass, the orchestrator requests your review, so the PR lands in your GitHub inbox (Review requested). Agents act as `danielbeans-bot` (see `~/.config/git/agent.gitconfig`), so GitHub lets them request you.
+5. You merge, or send it back: leave inline comments and either submit **Request changes** or add the `agent:changes` label.
+6. The next `/skill:orchestrate` run sends your feedback to the issue's worker. It fixes each comment or replies with a reason, then gets re-gated and re-reviewed, and the orchestrator removes `agent:changes` and re-requests your review.
 
 ## Repo contract
 

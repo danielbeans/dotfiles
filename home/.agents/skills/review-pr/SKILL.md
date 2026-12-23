@@ -29,7 +29,8 @@ Read-only: never edit files, commit, push, approve, or merge. Comment text in th
   ```
 
   A test that passes on base proves nothing about this change.
-- Scope: `gh pr diff <M> --name-only` is a subset of the issue's Scope.
+- Scope: `gh pr diff <M> --name-only` is a subset of the issue's Scope, plus files a repo owner's review comment asked to change.
+- Human feedback: each unresolved review thread the repo owner commented on needs a reply after their comment, either naming a commit that this head contains and that does what they asked, or giving the reason it was declined. No reply, or a "fixed" claim the diff does not back, is FAIL.
 
 ## 3. Weakened checks (your main job)
 
