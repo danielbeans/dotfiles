@@ -46,6 +46,12 @@
       "variants": []
     },
     {
+      "path": "home/.omp/agent/mcp.json",
+      "autosave": true,
+      "encrypt": false,
+      "variants": []
+    },
+    {
       "path": "home/.p10k.zsh",
       "autosave": true,
       "encrypt": false,

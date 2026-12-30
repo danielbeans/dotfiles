@@ -10,6 +10,7 @@
 "~/.config/mise" = { mode = "track" }
 "~/.omp/agent/RULES.md" = { mode = "track" }
 "~/.omp/agent/extensions" = { mode = "track" }
+"~/.omp/agent/mcp.json" = { mode = "track" }
 "~/.p10k.zsh" = { mode = "track" }
 "~/.wezterm.lua" = { mode = "track" }
 "~/.zshrc" = { mode = "track" }
