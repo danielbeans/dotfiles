@@ -31,6 +31,7 @@ Invoke with `/skill:<name> args`.
 | correct | Turn a repeated correction into structure or a check, as a PR |
 | tdd | Failing test first for a bug fix (also loads on its own) |
 | sharpen | Rewrite a prompt to ask for a deeper version of the task |
+| scaffold-repo | Set up a repo for the agent workflow: agent labels, check.sh contract, AGENTS.md, .omp/RULES.md, CI, paseo.json |
 
 ## Adding a skill
 
